@@ -190,7 +190,7 @@ footer a{color:var(--mute)}
     <h1>1년 동안 <span class="hl">함께 찾은 생각</span></h1>
   </section>
   <section class="blk ideas-blk" id="ideas">
-    <p class="sub">도구보다 오래 남을 관점들을, 그 생각이 나온 실제 대화방 메시지로 다시 봅니다. 대화가 끝나면 오른쪽 창에 정리됩니다. 노란 말풍선은 회장 유성욱 선생님입니다.</p>
+    <p class="sub">도구보다 오래 남을 관점들을, 그 생각이 나온 실제 대화방 메시지로 다시 봅니다. 오른쪽 창에 그 생각이 정리되어 있습니다. 노란 말풍선은 회장 유성욱 선생님입니다.</p>
     <div class="kk-tabs" id="kkTabs"></div>
     <div class="kk">
       <div class="kk-phone" aria-label="연구회 단체 대화방 재현">
@@ -349,7 +349,7 @@ const IDEAS = [
 
   async function play(i){
     const my = ++token; clearTimeout(timer); pending = false;
-    cur = i; setTab(i); feed.innerHTML = ''; grp = null; lastLine = null; showWait();
+    cur = i; setTab(i); feed.innerHTML = ''; grp = null; lastLine = null; showIdea(i);
     const x = IDEAS[i], pg = tabs.children[i].querySelector('.pg');
     if (!reduce) await wait(400);
     for (let k = 0; k < x.chat.length; k++){
@@ -362,7 +362,6 @@ const IDEAS = [
     }
     if (my !== token) return;
     tabs.children[i].classList.add('done');
-    showIdea(i);
     autoNext(my);
   }
   async function autoNext(my){
@@ -373,7 +372,7 @@ const IDEAS = [
     play((cur + 1) % IDEAS.length);
   }
   tabs.addEventListener('click', e => { const b = e.target.closest('.kk-tab'); if (!b) return; started = true; play(+b.dataset.i); });
-  setTab(0); showWait();
+  setTab(0); showIdea(0);
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
     if (visible && !started){ started = true; play(0); }
